@@ -106,7 +106,18 @@ if (datasetMinimaps.length > 0 && csrf_token) {
       }
       createRoot(minimapElement).render(
         <StrictMode>
+          <img width="100%" height="100%" id={`minimap-${minimapIndex}`} />
           <GLMap
+            onLoad={(e) => {
+              try {
+              const mapAsDataURL = e.target.getCanvas().toDataURL();
+              const mapImageElement = document.getElementById(`minimap-${minimapIndex}`);
+              mapImageElement?.setAttribute("src", mapAsDataURL);
+                e.target.remove();
+              } catch (e) {
+                console.error(e);
+              }
+            }}
             // @ts-expect-error
             initialViewState={{ bounds }}
             style={{ width: "100%", height: "100%" }}
