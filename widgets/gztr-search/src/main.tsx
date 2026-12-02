@@ -118,7 +118,7 @@ const populateMinimaps = () => {
           mapStyle = {
             version: 8,
             sources: {
-              protomaps: sourceConfig,
+              minimap_source: sourceConfig,
             },
             layers: mapStyleLayers,
           };
