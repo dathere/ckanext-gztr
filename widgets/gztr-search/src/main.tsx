@@ -184,8 +184,8 @@ populateMinimaps();
 // Handle the CKAN 2.12 HTMX boost to the dataset form where the entire page doesn't reload rather just the search results
 document.body.addEventListener("htmx:afterRequest", (event) => {
   // @ts-expect-error
-  if (event.detail.pathInfo.requestPath.startsWith("/dataset/?page=")) {
-    console.log("yes");
+  const htmxRequestURL = new URL(event.detail.xhr.responseURL);
+  if (htmxRequestURL.pathname === "/dataset/" && htmxRequestURL.searchParams.get("page")) {
     populateSearchGazetteer();
     populateMinimaps();
   }
