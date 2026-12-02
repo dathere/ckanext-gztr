@@ -142,7 +142,8 @@ const populateMinimaps = () => {
               style={{ width: "100%", height: "100%" }}
               mapStyle={mapStyle}
               maxBounds={
-                config["ckanext.gztr.public_search_minimap.max_bounds"] ?? [-134.428711, 14.349548, -61.611328, 52.536273]
+                // TODO: Temporary until v0.1.0 gztr update
+                config["ckanext.gztr.public_search_minimap.max_bounds"].split(" ") ?? [-134.428711, 14.349548, -61.611328, 52.536273]
               }
               // TODO: Based on page, if dataset landing page then must have otherwise only on first element.
               attributionControl={
