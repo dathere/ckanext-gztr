@@ -11,6 +11,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@animate-ui/react": "^2.0.0",
     "@base-ui/react": "^1.6.0",
     "@duckdb/duckdb-wasm": "1.33.1-dev57.0",
     "@geoman-io/maplibre-geoman-free": "^0.6.1",

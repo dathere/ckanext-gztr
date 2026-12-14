@@ -8,24 +8,28 @@ from typing import Any
 
 import ckan.plugins.toolkit as tk
 import geopandas as gpd
-import sedonadb
 from ckan import types
 from ckan.lib.io import get_ckan_temp_directory
 from ckan.lib.munge import munge_filename
 from ckan.logic import ValidationError
 from ckan.types import Context
 
-from ..helpers import gztr_geoconnex_dataset_jsonld as helper_gztr_geoconnex_dataset_jsonld
+from ..helpers import (
+    gztr_geoconnex_dataset_jsonld as helper_gztr_geoconnex_dataset_jsonld,
+)
 from ..utils import gztr_json_file_as_dict
 from ..views import stac_item_show
 from . import schema
 
 log = logging.getLogger(__name__)
 
+
 @tk.validate_action_data(schema.spatial_full_with_geometry)
-def gztr_spatial_full_with_geometry(context: types.Context, data_dict: dict[str, Any]) -> dict[str, Any]:
+def gztr_spatial_full_with_geometry(
+    context: types.Context, data_dict: dict[str, Any]
+) -> dict[str, Any]:
     """Provide the spatial_full value from a CKAN dataset's metadata to attempt filling null geometry values for features that have installed geospatial collections.
-    
+
     :param spatial_full: GeoJSON
     :type spatial_full: str
     """
@@ -34,27 +38,45 @@ def gztr_spatial_full_with_geometry(context: types.Context, data_dict: dict[str,
         if spatial_full:
             collections = gztr_json_file_as_dict("collections.json")
             for feature in spatial_full["features"]:
-                if feature.get("collection") != "Drawn features" and feature.get("geometry") is None and feature.get("collection") in [collection.get("id") for collection in collections if collection.get("id") is not None]:
-                    feature["geometry"] = stac_item_show(feature.get("collection"), feature.get("id")).get_json().get("geometry")
+                if (
+                    feature.get("collection") != "Drawn features"
+                    and feature.get("geometry") is None
+                    and feature.get("collection")
+                    in [
+                        collection.get("id")
+                        for collection in collections
+                        if collection.get("id") is not None
+                    ]
+                ):
+                    feature["geometry"] = (
+                        stac_item_show(feature.get("collection"), feature.get("id"))
+                        .get_json()
+                        .get("geometry")
+                    )
         return json.dumps(spatial_full)
     except Exception:
         log.exception("Error while running gztr_spatial_full_with_geometry.")
 
 
 @tk.validate_action_data(schema.geoconnex_dataset_jsonld)
-def gztr_geoconnex_dataset_jsonld(context: types.Context, data_dict: dict[str, Any]) -> dict[str, Any]:
+def gztr_geoconnex_dataset_jsonld(
+    context: types.Context, data_dict: dict[str, Any]
+) -> dict[str, Any]:
     """Provide a CKAN dataset ID, get its Geoconnex-compatible JSON-LD.
-    
+
     :param id: CKAN dataset ID
     :type id: str
     """
     try:
         dataset_id = data_dict.get("id")
         dataset_metadata = tk.get_action("package_show")(context, {"id": dataset_id})
-        geoconnex_dataset_jsonld = helper_gztr_geoconnex_dataset_jsonld(dataset_metadata)
+        geoconnex_dataset_jsonld = helper_gztr_geoconnex_dataset_jsonld(
+            dataset_metadata
+        )
         return json.loads(geoconnex_dataset_jsonld)
     except Exception:
         log.exception("Error while running gztr_geoconnex_dataset_jsonld.")
+
 
 # @tk.validate_action_data(schema.feature_batch_show)
 # def gztr_feature_batch_item_show(context: types.Context, data_dict: dict[str, Any]) -> dict[str, Any]:
@@ -78,8 +100,11 @@ def gztr_geoconnex_dataset_jsonld(context: types.Context, data_dict: dict[str, A
 # Provide a collection ID, get its Geoconnex-compatible JSON-LD
 # Used by the bulk loader
 
+
 @tk.validate_action_data(schema.collection_create)
-def gztr_collection_create(context: types.Context, data_dict: dict[str, Any]) -> dict[str, Any]:
+def gztr_collection_create(
+    context: types.Context, data_dict: dict[str, Any]
+) -> dict[str, Any]:
     """Create a geospatial collection (stored as a GeoParquet file) from an uploaded GeoJSON file.
 
     Only sysadmins can create geospatial collections.
@@ -125,4 +150,7 @@ def gztr_collection_create(context: types.Context, data_dict: dict[str, Any]) ->
     except Exception as e:  # noqa: BLE001
         log.error("Error while running gztr_collection_create")
         log.error(e)
-        return { "success": False, "message": "Internal server error, please contact this CKAN instance's system administrators for assistance."}
+        return {
+            "success": False,
+            "message": "Internal server error, please contact this CKAN instance's system administrators for assistance.",
+        }

@@ -1,5 +1,6 @@
 import json
 import logging
+from typing import Any
 
 import ckan.plugins.toolkit as tk
 
@@ -33,7 +34,7 @@ def gztr_geoconnex_enabled():
     return tk.config["ckanext.gztr.geoconnex.enabled"]
 
 
-def gztr_geoconnex_dataset_jsonld(dataset_metadata: dict[str, any]):
+def gztr_geoconnex_dataset_jsonld(dataset_metadata: dict[str, Any]):
     """Construct Geoconnex-compatible JSON-LD based on a CKAN dataset's /api/3/action/package_show metadata."""
     try:
         namespace = tk.config["ckanext.gztr.geoconnex.namespace"]

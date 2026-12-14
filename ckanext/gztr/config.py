@@ -17,29 +17,21 @@ def dataset_publisher_gazetteer_config() -> dict:
     MAX_BOUNDS = "ckanext.gztr.dataset_publisher.max_bounds"
     config[MAX_BOUNDS] = tk.config.get(MAX_BOUNDS)
     DISABLE_ADDRESS_SEARCH = "ckanext.gztr.dataset_publisher.disable_address_search"
-    if tk.config.get(DISABLE_ADDRESS_SEARCH) == "true":
-        config[DISABLE_ADDRESS_SEARCH] = True
-    else:
-        config[DISABLE_ADDRESS_SEARCH] = False
+    config[DISABLE_ADDRESS_SEARCH] = tk.config.get(DISABLE_ADDRESS_SEARCH)
     ENABLE_STAC_COLLECTION_JSON_BUTTON = (
         "ckanext.gztr.dataset_publisher.enable_stac_collection_json_button"
     )
-    if tk.config.get(ENABLE_STAC_COLLECTION_JSON_BUTTON) == "true":
-        config[ENABLE_STAC_COLLECTION_JSON_BUTTON] = True
-    else:
-        config[ENABLE_STAC_COLLECTION_JSON_BUTTON] = False
+    config[ENABLE_STAC_COLLECTION_JSON_BUTTON] = tk.config.get(
+        ENABLE_STAC_COLLECTION_JSON_BUTTON
+    )
     ENABLE_STAC_COLLECTION_DOWNLOAD_BUTTON = (
         "ckanext.gztr.dataset_publisher.enable_stac_collection_download_button"
     )
-    if tk.config.get(ENABLE_STAC_COLLECTION_DOWNLOAD_BUTTON) == "true":
-        config[ENABLE_STAC_COLLECTION_DOWNLOAD_BUTTON] = True
-    else:
-        config[ENABLE_STAC_COLLECTION_DOWNLOAD_BUTTON] = False
+    config[ENABLE_STAC_COLLECTION_DOWNLOAD_BUTTON] = tk.config.get(
+        ENABLE_STAC_COLLECTION_DOWNLOAD_BUTTON
+    )
     DISABLE_DRAWN_FEATURES = "ckanext.gztr.dataset_publisher.disable_drawn_features"
-    if tk.config.get(DISABLE_DRAWN_FEATURES) == True:
-        config[DISABLE_DRAWN_FEATURES] = True
-    else:
-        config[DISABLE_DRAWN_FEATURES] = False
+    config[DISABLE_DRAWN_FEATURES] = tk.config.get(DISABLE_DRAWN_FEATURES)
     DIALOG_MAP_HEIGHT = "ckanext.gztr.dataset_publisher.dialog_map_height"
     config[DIALOG_MAP_HEIGHT] = tk.config.get(DIALOG_MAP_HEIGHT, "60vh")
     GEOPARQUET_ENGINE = "ckanext.gztr.dataset_publisher.geoparquet_engine"
@@ -58,26 +50,20 @@ def public_search_gazetteer_config() -> dict:
     config[DEFAULT_ZOOM] = int(tk.config.get(DEFAULT_ZOOM, 5))
     TILES_URL = "ckanext.gztr.public_search.tiles_url"
     config[TILES_URL] = tk.config.get(TILES_URL)
-
     DISABLE_ADDRESS_SEARCH = "ckanext.gztr.public_search.disable_address_search"
-    if tk.config.get(DISABLE_ADDRESS_SEARCH) == "true":
-        config[DISABLE_ADDRESS_SEARCH] = True
-    else:
-        config[DISABLE_ADDRESS_SEARCH] = False
+    config[DISABLE_ADDRESS_SEARCH] = tk.config.get(DISABLE_ADDRESS_SEARCH)
     ENABLE_STAC_COLLECTION_JSON_BUTTON = (
         "ckanext.gztr.public_search.enable_stac_collection_json_button"
     )
-    if tk.config.get(ENABLE_STAC_COLLECTION_JSON_BUTTON) == "true":
-        config[ENABLE_STAC_COLLECTION_JSON_BUTTON] = True
-    else:
-        config[ENABLE_STAC_COLLECTION_JSON_BUTTON] = False
+    config[ENABLE_STAC_COLLECTION_JSON_BUTTON] = tk.config.get(
+        ENABLE_STAC_COLLECTION_JSON_BUTTON
+    )
     ENABLE_STAC_COLLECTION_DOWNLOAD_BUTTON = (
         "ckanext.gztr.public_search.enable_stac_collection_download_button"
     )
-    if tk.config.get(ENABLE_STAC_COLLECTION_DOWNLOAD_BUTTON) == "true":
-        config[ENABLE_STAC_COLLECTION_DOWNLOAD_BUTTON] = True
-    else:
-        config[ENABLE_STAC_COLLECTION_DOWNLOAD_BUTTON] = False
+    config[ENABLE_STAC_COLLECTION_DOWNLOAD_BUTTON] = tk.config.get(
+        ENABLE_STAC_COLLECTION_DOWNLOAD_BUTTON
+    )
     return config
 
 
@@ -101,15 +87,11 @@ def geoconnex_config() -> dict:
     """Returns all relevant configuration entries for the Geoconnex integration."""
     config = {}
     GEOCONNEX_ENABLED = "ckanext.gztr.geoconnex.enabled"
-    if tk.config.get(GEOCONNEX_ENABLED) == "true":
-        config[GEOCONNEX_ENABLED] = True
-    else:
-        config[GEOCONNEX_ENABLED] = False
+    config[GEOCONNEX_ENABLED] = tk.config.get(GEOCONNEX_ENABLED)
     GEOCONNEX_NAMESPACE = "ckanext.gztr.geoconnex.namespace"
     config[GEOCONNEX_NAMESPACE] = tk.config.get(GEOCONNEX_NAMESPACE)
     GEOCONNEX_ENABLE_DATASET_JSONLD = "ckanext.gztr.geoconnex.enable_dataset_jsonld"
-    if tk.config.get(GEOCONNEX_ENABLE_DATASET_JSONLD) == "true":
-        config[GEOCONNEX_ENABLE_DATASET_JSONLD] = True
-    else:
-        config[GEOCONNEX_ENABLE_DATASET_JSONLD] = False
+    config[GEOCONNEX_ENABLE_DATASET_JSONLD] = tk.config.get(
+        GEOCONNEX_ENABLE_DATASET_JSONLD
+    )
     return config

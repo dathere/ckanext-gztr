@@ -102,7 +102,7 @@ const SearchMap = ({ config }: any) => {
       style={{ width: "100%", height: 400 }}
       mapStyle={config["ckanext.gztr.public_search.tiles_url"] ?? undefined}
       maxBounds={
-        config["ckanext.gztr.public_search.max_bounds"]?.split(" ") ?? [
+        config["ckanext.gztr.public_search.max_bounds"] ?? [
           -134.428711, 14.349548, -61.611328, 52.536273,
         ]
       }

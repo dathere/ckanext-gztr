@@ -41,3 +41,10 @@ find = {}
 
 [tool.uv.sources]
 ckan = { git = "https://github.com/ckan/ckan.git", branch = "dev-v2.12" }
+
+[tool.basedpyright]
+reportAny = false
+reportUnknownVariableType = false
+reportUnknownArgumentType = false
+reportUnusedCallResult = false
+reportUnknownMemberType = false

@@ -9,6 +9,7 @@ import {
   ChevronDownIcon,
   DownloadIcon,
   DropletIcon,
+  ExternalLinkIcon,
   FileJsonIcon,
   InfoIcon,
   MapPinnedIcon,
@@ -19,12 +20,7 @@ import {
 import { useState } from "react";
 import type { StacItem, StacLink } from "stac-ts";
 import type { ItemCollection } from "@/App";
-import {
-  Code,
-  CodeBlock,
-  CodeHeader,
-} from "@/components/animate-ui/components/animate/code";
-import { CopyButton } from "@/components/animate-ui/components/buttons/copy";
+import { CopyButton } from "@animate-ui/react/primitives/buttons/copy";
 import { Button, buttonVariants } from "@/components/ui/button";
 import {
   Collapsible,
@@ -64,6 +60,7 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 import { useFormMap } from "@/stores/form-map-store";
+import { cn } from "@/lib/utils";
 
 const isValidHttpUrl = (url: string | undefined) => {
   if (!url) return false;
@@ -88,9 +85,10 @@ const CommonStacCollectionInfo = ({
     <strong>{label}</strong>: {value}{" "}
     {!nocopy && (
       <CopyButton
-        onPointerDown={(e) => e.stopPropagation()}
-        onClick={(e) => e.stopPropagation()}
+        onPointerDown={(e: any) => e.stopPropagation()}
+        onClick={(e: any) => e.stopPropagation()}
         className="tw:inline-block tw:w-fit tw:h-fit tw:ml-1"
+        // @ts-expect-error
         variant="ghost"
         size="xs"
         content={value}
@@ -102,7 +100,6 @@ const CommonStacCollectionInfo = ({
 export const StacItemPopoverContent = ({
   feature,
   geoconnexURI,
-  featureWithoutGeometry,
   featureStacLink,
 }: {
   feature: StacItem;
@@ -111,7 +108,6 @@ export const StacItemPopoverContent = ({
   featureWithoutGeometry: any;
   featureStacLink: string | undefined;
 }) => {
-  const [openInfo, setOpenInfo] = useState(false);
   return (
     <PopoverHeader>
       <PopoverTitle className="tw:text-xl tw:flex tw:justify-between mb-0">
@@ -119,23 +115,25 @@ export const StacItemPopoverContent = ({
           {feature.properties.title ? feature.properties.title : <Spinner />}
         </p>
         <div className="tw:flex tw:gap-2 tw:items-center">
-          <Tooltip delayDuration={0}>
+          {featureStacLink && <Tooltip delayDuration={0}>
             <TooltipTrigger asChild>
               <PopoverTrigger>
-                <Button
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    setOpenInfo(!openInfo);
-                  }}
-                  variant="ghost"
-                  className="py-2 tw:w-4 tw:h-6 rounded-circle"
+                <a
+                  href={
+                      featureStacLink
+                  }
+                  className={cn("py-2 tw:w-4 tw:h-6 rounded-circle", buttonVariants({
+                    variant: "ghost",
+                    size: "icon",
+                  }))}
+                  target="_blank"
                 >
-                  <InfoIcon />
-                </Button>
+                  <ExternalLinkIcon />
+                </a>
               </PopoverTrigger>
             </TooltipTrigger>
-            <TooltipContent>View detailed item info</TooltipContent>
-          </Tooltip>
+            <TooltipContent>View STAC item JSON</TooltipContent>
+          </Tooltip>}
           <PopoverPrimitive.Close
             onPointerDown={(e) => e.stopPropagation()}
             onClick={(e) => e.stopPropagation()}
@@ -155,6 +153,7 @@ export const StacItemPopoverContent = ({
             <strong>STAC Item ID</strong>: {feature.id}{" "}
             <CopyButton
               className="tw:inline-block tw:w-fit tw:h-fit tw:ml-1"
+              // @ts-expect-error
               variant="ghost"
               size="xs"
               content={feature.id}
@@ -183,41 +182,14 @@ export const StacItemPopoverContent = ({
               </a>{" "}
               <CopyButton
                 className="tw:inline-block tw:w-fit tw:h-fit tw:ml-1"
+                // @ts-expect-error
                 variant="ghost"
                 size="xs"
                 content={geoconnexURI}
               />
             </p>
           )}
-          {openInfo && (
-            <p className="mb-0">
-              <strong>Note:</strong> The <code>geometry</code> value may be set
-              to <code>null</code> in the code block below due to its length.
-              Visit the URL for the full STAC Item data.
-            </p>
-          )}
         </div>
-        {openInfo && (
-          <Code
-            className="mt-2 tw:w-full tw:h-full tw:max-h-[50vh]"
-            code={JSON.stringify(featureWithoutGeometry, null, 2)}
-          >
-            <CodeHeader icon={FileJsonIcon} copyButton>
-              {featureStacLink && isValidHttpUrl(featureStacLink) ? (
-                <a
-                  onPointerDown={(e) => e.stopPropagation()}
-                  onClick={(e) => e.stopPropagation()}
-                  href={featureStacLink}
-                >
-                  {featureStacLink}
-                </a>
-              ) : (
-                "Feature GeoJSON (without geometry)"
-              )}
-            </CodeHeader>
-            <CodeBlock lang="json" />
-          </Code>
-        )}
       </PopoverDescription>
     </PopoverHeader>
   );

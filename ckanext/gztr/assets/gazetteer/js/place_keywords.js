@@ -1,3 +1,4 @@
+// TODO: Review if this file is still necessary
 ckan.module('place_keywords', function (jQuery) {
     return {
         initialize: function () {
