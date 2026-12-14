@@ -185,7 +185,7 @@ populateMinimaps();
 document.body.addEventListener("htmx:afterRequest", (event) => {
   // @ts-expect-error
   const htmxRequestURL = new URL(event.detail.xhr.responseURL);
-  if (htmxRequestURL.pathname === "/dataset/" && htmxRequestURL.searchParams.get("page")) {
+  if (htmxRequestURL.pathname === "/dataset/" && (htmxRequestURL.searchParams.get("page") || htmxRequestURL.searchParams.get("q"))) {
     populateSearchGazetteer();
     populateMinimaps();
   }
