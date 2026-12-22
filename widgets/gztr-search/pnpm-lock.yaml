@@ -13,7 +13,7 @@ importers:
         version: 1.8.0(@types/react@19.2.17)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
       '@geoman-io/maplibre-geoman-free':
         specifier: ^0.6.1
-        version: 0.6.3(maplibre-gl@5.24.0)
+        version: 0.6.3(maplibre-gl@5.24.1)
       '@protomaps/basemaps':
         specifier: ^5.7.2
         version: 5.7.2
@@ -66,8 +66,8 @@ importers:
         specifier: ^0.552.0
         version: 0.552.0(react@19.2.7)
       maplibre-gl:
-        specifier: ^5.13.0
-        version: 5.24.0
+        specifier: ^5.24.1
+        version: 5.24.1
       pmtiles:
         specifier: ^4.5.0
         version: 4.5.0
@@ -82,7 +82,7 @@ importers:
         version: 19.2.7(react@19.2.7)
       react-map-gl:
         specifier: ^8.1.0
-        version: 8.1.1(maplibre-gl@5.24.0)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
+        version: 8.1.1(maplibre-gl@5.24.1)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
       stac-ts:
         specifier: ^1.0.5
         version: 1.0.5
@@ -2680,8 +2680,8 @@ packages:
   magic-string@0.30.21:
     resolution: {integrity: sha512-vd2F4YUyEXKGcLHoq+TEyCjxueSeHnFxyyjNp80yg0XV4vUhnDer/lvvlqM/arB5bXQN5K2/3oinyCRyx8T2CQ==}
 
-  maplibre-gl@5.24.0:
-    resolution: {integrity: sha512-ALyFxgtd5R+65UqZ/++lOqwWcC0SNho9c27fYSyLmG7AfnAul2o46F05aDJGPbFU57wos9dgcIySHs0Xe6ia3A==}
+  maplibre-gl@5.24.1:
+    resolution: {integrity: sha512-HyiYBwtsbk3L1n1EPLJHWqdoyMiF80n7tEYXFZyu2m1TjvaNx6KMLiFeDdmszt1/mq2zvsR1TJuX/NMu5BonXQ==}
     engines: {node: '>=16.14.0', npm: '>=8.1.0'}
 
   minimatch@10.2.5:
@@ -3293,7 +3293,7 @@ snapshots:
 
   '@floating-ui/utils@0.2.12': {}
 
-  '@geoman-io/maplibre-geoman-free@0.6.3(maplibre-gl@5.24.0)':
+  '@geoman-io/maplibre-geoman-free@0.6.3(maplibre-gl@5.24.1)':
     dependencies:
       '@turf/area': 7.3.5
       '@turf/bbox': 7.3.5
@@ -3327,7 +3327,7 @@ snapshots:
       dompurify: 3.4.8
       lodash-es: 4.18.1
       loglevel: 1.9.2
-      maplibre-gl: 5.24.0
+      maplibre-gl: 5.24.1
       type-fest: 5.7.0
 
   '@humanfs/core@0.19.2':
@@ -5986,13 +5986,13 @@ snapshots:
       react: 19.2.7
       react-dom: 19.2.7(react@19.2.7)
 
-  '@vis.gl/react-maplibre@8.1.1(maplibre-gl@5.24.0)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)':
+  '@vis.gl/react-maplibre@8.1.1(maplibre-gl@5.24.1)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)':
     dependencies:
       '@maplibre/maplibre-gl-style-spec': 19.3.3
       react: 19.2.7
       react-dom: 19.2.7(react@19.2.7)
     optionalDependencies:
-      maplibre-gl: 5.24.0
+      maplibre-gl: 5.24.1
 
   '@vitejs/plugin-react-swc@4.3.1(rolldown-vite@7.3.1(@emnapi/core@1.11.0)(@emnapi/runtime@1.11.0)(@types/node@24.13.1)(jiti@2.7.0))':
     dependencies:
@@ -6413,7 +6413,7 @@ snapshots:
     dependencies:
       '@jridgewell/sourcemap-codec': 1.5.5
 
-  maplibre-gl@5.24.0:
+  maplibre-gl@5.24.1:
     dependencies:
       '@mapbox/jsonlint-lines-primitives': 2.0.2
       '@mapbox/point-geometry': 1.1.0
@@ -6601,14 +6601,14 @@ snapshots:
       react: 19.2.7
       scheduler: 0.27.0
 
-  react-map-gl@8.1.1(maplibre-gl@5.24.0)(react-dom@19.2.7(react@19.2.7))(react@19.2.7):
+  react-map-gl@8.1.1(maplibre-gl@5.24.1)(react-dom@19.2.7(react@19.2.7))(react@19.2.7):
     dependencies:
       '@vis.gl/react-mapbox': 8.1.1(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
-      '@vis.gl/react-maplibre': 8.1.1(maplibre-gl@5.24.0)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
+      '@vis.gl/react-maplibre': 8.1.1(maplibre-gl@5.24.1)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
       react: 19.2.7
       react-dom: 19.2.7(react@19.2.7)
     optionalDependencies:
-      maplibre-gl: 5.24.0
+      maplibre-gl: 5.24.1
 
   react-remove-scroll-bar@2.3.8(@types/react@19.2.17)(react@19.2.7):
     dependencies:
