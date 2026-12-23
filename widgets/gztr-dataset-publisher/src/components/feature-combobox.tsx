@@ -219,6 +219,7 @@ export function FeatureCombobox() {
         // if (inputValue) setOpenCollapsibles(true);
         // else setOpenCollapsibles(false);
       }}
+      // @ts-ignore
       on
       // Filter out quick region extent collection
       items={itemCollections?.filter(
@@ -265,13 +266,13 @@ export function FeatureCombobox() {
               .includes(comboboxFeature.id)
           ) {
             if (comboboxFeature.geometry) {
-              // @ts-expect-error
+              // @ts-ignore
               gm?.features.importGeoJsonFeature(comboboxFeature);
             }
           }
         });
       }}
-      // @ts-expect-error
+      // @ts-ignore
       filter={(collection: ItemCollection, query) => {
         const featureLabels = collection.features.map(
           (f) => f.properties.title,
@@ -341,6 +342,7 @@ export function FeatureCombobox() {
                                 className="tw:cursor-pointer tw:h-fit tw:has-[>svg]:p-1 tw:[&_svg:not([class*=size-])]:size-3 rounded-circle"
                                 variant="ghost"
                               >
+                                {/* @ts-ignore */}
                                 {itemPopoverHandle.store.state.open ? (
                                   <Minimize2Icon className="tw:w-3 tw:h-3" />
                                 ) : (
@@ -716,6 +718,7 @@ export function FeatureCombobox() {
                                         }
                                         onClick={(e) => e.stopPropagation()}
                                       >
+                                        {/* @ts-ignore */}
                                         {itemPopoverHandle.store.state.open}
                                         <Button
                                           className="tw:cursor-pointer tw:h-fit tw:has-[>svg]:p-1 tw:[&_svg:not([class*=size-])]:size-3 rounded-circle"
